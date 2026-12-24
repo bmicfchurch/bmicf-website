@@ -68,7 +68,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="belong-title" className="site-section bg-white">
         <div className="site-container grid items-center gap-[var(--site-gap)] md:grid-cols-2 md:gap-12">
-          <div className="aspect-[4/3] overflow-hidden bg-site-alternate md:aspect-[5/4]">
+          <div className="aspect-[4/3] overflow-hidden rounded-xl bg-site-alternate md:aspect-[5/4]">
             <Photo image={homepage?.welcomeImage} fallback={welcomeGroupPhoto} alt="BMICF church family gathered outdoors" sizes="(max-width: 767px) 100vw, 50vw" />
           </div>
           <div className="py-3 md:pl-4">
@@ -87,7 +87,7 @@ export default async function HomePage() {
               const fallback = serviceDefaults.find((item) => item.name === service.name);
               const schedule = serviceSchedule(service, fallback);
               return (
-                <article key={service._id} className="overflow-hidden bg-white">
+                <article key={service._id} className="overflow-hidden rounded-xl border border-site-border bg-white">
                   <div className="aspect-[16/9] overflow-hidden bg-site-border">
                     <Photo image={service.photo} fallback={fallback?.photo} alt={fallback?.alt || ''} className={service.name === 'Sunday Worship' ? 'object-[center_58%]' : ''} sizes="(max-width: 767px) 100vw, 33vw" />
                   </div>
@@ -108,7 +108,7 @@ export default async function HomePage() {
           <h2 id="moments-title" className="site-heading">Our Community in Moments</h2>
           <div className="site-gap mt-8 grid grid-cols-2 md:auto-rows-[180px] md:grid-cols-4 lg:auto-rows-[220px]">
             {communityDefaults.map((item, index) => (
-              <div key={item.src} className={`aspect-square overflow-hidden bg-site-alternate md:aspect-auto ${index === 0 ? 'md:col-span-2 md:row-span-2' : index === 1 ? 'md:col-span-2' : ''}`}>
+              <div key={item.src} className={`aspect-square overflow-hidden rounded-xl bg-site-alternate md:aspect-auto ${index === 0 ? 'md:col-span-2 md:row-span-2' : index === 1 ? 'md:col-span-2' : ''}`}>
                 <Photo image={gallery[index]} fallback={item.src} alt={item.alt} cropFallback={index === 1} sizes={index === 0 ? '(max-width: 767px) 50vw, 50vw' : '(max-width: 767px) 50vw, 25vw'} />
               </div>
             ))}
@@ -126,7 +126,7 @@ export default async function HomePage() {
             <p className="mt-2 text-sm text-site-muted">{homepage?.sundaySchoolLanguageNote || 'Sunday School is conducted in English.'}</p>
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center rounded-sm bg-site-primary px-5 font-heading text-sm font-bold text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2">Get Directions<span className="sr-only"> (opens in a new tab)</span></a>
           </div>
-          <div className="aspect-square overflow-hidden bg-site-alternate md:aspect-[4/3]">
+          <div className="aspect-square overflow-hidden rounded-xl bg-site-alternate md:aspect-[4/3]">
             <Photo image={homepage?.visitImage} fallback="/images/church%20exterior.png" alt="Exterior of the church building on Hertel Avenue" className="origin-top object-top" cropFallback sizes="(max-width: 767px) 100vw, 50vw" />
           </div>
         </div>
