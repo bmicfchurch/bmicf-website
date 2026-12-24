@@ -127,7 +127,7 @@ export default async function HomePage() {
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center rounded-sm bg-site-primary px-5 font-heading text-sm font-bold text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2">Get Directions<span className="sr-only"> (opens in a new tab)</span></a>
           </div>
           <div className="aspect-square overflow-hidden rounded-xl bg-site-alternate md:aspect-[4/3]">
-            <Photo image={homepage?.visitImage} fallback="/images/church%20exterior.png" alt="Exterior of the church building on Hertel Avenue" className="origin-top object-top" cropFallback sizes="(max-width: 767px) 100vw, 50vw" />
+            <SanityImage image={homepage?.visitImage} fallback="/images/church%20exterior.jpeg" fallbackAlt="Exterior of the church building on Hertel Avenue" width={1200} height={800} sizes="(max-width: 767px) 100vw, 50vw" className="h-full w-full object-cover object-top" fallbackClassName="h-full w-full object-cover object-[center_70%]" />
           </div>
         </div>
       </section>

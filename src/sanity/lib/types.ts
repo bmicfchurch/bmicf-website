@@ -23,8 +23,11 @@ export type Homepage = {
 };
 
 export type OurChurch = {
-  history?: string | null; mission?: string | null; vision?: string | null;
-  beliefs?: string | null; photos?: CmsImage[] | null;
+  heroHeading?: string | null; heroIntroduction?: string | null; heroImage?: CmsImage;
+  history?: string | null; historyImage?: CmsImage; mission?: string | null; vision?: string | null;
+  beliefs?: string | null; beliefCards?: { _key: string; title?: string | null; description?: string | null }[] | null;
+  generationsHeading?: string | null; generationsDescription?: string | null; generationsImage?: CmsImage;
+  joinHeading?: string | null; joinDescription?: string | null; photos?: CmsImage[] | null;
 };
 
 export type StaffMember = {
