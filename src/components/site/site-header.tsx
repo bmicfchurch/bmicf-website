@@ -7,15 +7,16 @@ import { useState } from "react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SiteLogo } from "./site-logo";
 import { siteLinks } from "./site-links";
+import type {CmsImage} from "@/sanity/lib/types";
 
-export function SiteHeader() {
+export function SiteHeader({churchName, logo}: {churchName?: string; logo?: CmsImage}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
     <header className="border-b border-site-border bg-white text-site-primary">
       <div className="site-container flex min-h-20 items-center justify-between gap-3">
-        <SiteLogo />
+        <SiteLogo churchName={churchName} logo={logo} />
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-6">
           {siteLinks.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="rounded-sm font-heading text-sm font-semibold underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 aria-[current=page]:underline">

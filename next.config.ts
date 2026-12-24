@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: false,
   partialPrefetching: false,
+  images: {remotePatterns: [{protocol: 'https', hostname: 'cdn.sanity.io'}]},
   turbopack: {
     rules: {
       "*.css": {
