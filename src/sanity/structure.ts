@@ -9,6 +9,7 @@ export const structure: StructureResolver = (S) =>
         S.listItem().title('Site Settings').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
         S.listItem().title('Homepage').child(S.document().schemaType('homepage').documentId('homepage')),
         S.listItem().title('Our Church').child(S.document().schemaType('ourChurch').documentId('ourChurch')),
+        S.listItem().title('Our Staff Roster').child(S.document().schemaType('staffRoster').documentId('staffRoster')),
         S.listItem().title('Giving').child(S.document().schemaType('giving').documentId('giving')),
       ])),
       S.divider(),

@@ -30,8 +30,12 @@ export type OurChurch = {
   joinHeading?: string | null; joinDescription?: string | null; photos?: CmsImage[] | null;
 };
 
+export type StaffGroup = 'churchLeaders' | 'youthLeaders' | 'sundaySchoolStaff';
+
+export type StaffRoster = {useCmsRoster?: boolean | null};
+
 export type StaffMember = {
-  _id: string; name: string; role: string; portrait?: CmsImage;
+  _id: string; name: string; group?: StaffGroup | null; role?: string | null; portrait?: CmsImage;
   biography?: string | null; displayOrder?: number | null;
 };
 
