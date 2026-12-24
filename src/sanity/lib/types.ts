@@ -1,0 +1,60 @@
+export type CmsImage = {
+  asset?: { _ref?: string; _id?: string; url?: string } | null;
+  alt?: string | null;
+  crop?: { top: number; bottom: number; left: number; right: number } | null;
+  hotspot?: { x: number; y: number; height: number; width: number } | null;
+} | null;
+
+export type SiteSettings = {
+  churchName?: string | null;
+  logo?: CmsImage;
+  address?: { street?: string | null; city?: string | null; state?: string | null; postalCode?: string | null } | null;
+  phone?: string | null;
+  email?: string | null;
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+};
+
+export type Homepage = {
+  heroHeading?: string | null; heroDescription?: string | null; heroImage?: CmsImage;
+  welcomeHeading?: string | null; welcomeMessage?: string | null; welcomeImage?: CmsImage;
+  communityGallery?: CmsImage[] | null; visitHeading?: string | null; visitDescription?: string | null;
+};
+
+export type OurChurch = {
+  history?: string | null; mission?: string | null; vision?: string | null;
+  beliefs?: string | null; photos?: CmsImage[] | null;
+};
+
+export type StaffMember = {
+  _id: string; name: string; role: string; portrait?: CmsImage;
+  biography?: string | null; displayOrder?: number | null;
+};
+
+export type Ministry = {
+  _id: string; name: string; description?: string | null; photo?: CmsImage;
+  dayOfWeek?: string | null; startTime?: string | null; endTime?: string | null;
+  displayOrder?: number | null; visible?: boolean | null;
+};
+
+export type Event = {
+  _id: string; title: string; slug?: { current?: string | null } | null;
+  description?: string | null; coverImage?: CmsImage; location?: string | null;
+  classification: 'upcoming' | 'annual'; startAt?: string | null; endAt?: string | null;
+  featured?: boolean | null; status?: 'scheduled' | 'rescheduled' | 'cancelled' | null;
+  scheduleChangeMessage?: string | null;
+};
+
+export type Announcement = {
+  _id: string; message: string; link?: string | null; active?: boolean | null;
+  startsAt?: string | null; expiresAt?: string | null; priority?: number | null;
+};
+
+export type Giving = {
+  heroHeading?: string | null; heroDescription?: string | null; heroImage?: CmsImage;
+  impactStories?: { _key: string; title?: string | null; description?: string | null; photo?: CmsImage }[] | null;
+  waysToGive?: { _key: string; title?: string | null; description?: string | null }[] | null;
+  thankYouMessage?: string | null;
+};
+
+export type EventGroups = { upcoming: Event[]; annual: Event[]; featured: Event | null };
