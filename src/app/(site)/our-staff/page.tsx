@@ -40,7 +40,7 @@ export default async function OurStaffPage() {
                 </h2>
               </summary>
               <div className="site-container pb-12 md:pb-16">
-                <div className="site-gap flex flex-wrap justify-center xl:gap-4">
+                <div className="site-gap flex flex-wrap justify-start xl:gap-4">
                   {members.map((person) => <StaffCard key={person._id} staff={person} />)}
                 </div>
               </div>
