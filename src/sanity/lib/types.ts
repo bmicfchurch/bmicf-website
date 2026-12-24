@@ -18,7 +18,8 @@ export type SiteSettings = {
 export type Homepage = {
   heroHeading?: string | null; heroDescription?: string | null; heroImage?: CmsImage;
   welcomeHeading?: string | null; welcomeMessage?: string | null; welcomeImage?: CmsImage;
-  communityGallery?: CmsImage[] | null; visitHeading?: string | null; visitDescription?: string | null;
+  communityGallery?: CmsImage[] | null; visitHeading?: string | null; visitDescription?: string | null; visitImage?: CmsImage;
+  serviceLanguageNote?: string | null; sundaySchoolLanguageNote?: string | null;
 };
 
 export type OurChurch = {
