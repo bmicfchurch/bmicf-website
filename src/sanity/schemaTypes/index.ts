@@ -8,7 +8,8 @@ import {ministry} from './ministry'
 import {ourChurch} from './ourChurch'
 import {siteSettings} from './siteSettings'
 import {staffMember} from './staffMember'
+import {staffRoster} from './staffRoster'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [contentImage, siteSettings, homepage, ourChurch, staffMember, ministry, event, announcement, giving],
+  types: [contentImage, siteSettings, homepage, ourChurch, staffRoster, staffMember, ministry, event, announcement, giving],
 }
