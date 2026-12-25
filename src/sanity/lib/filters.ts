@@ -6,10 +6,28 @@ export function formatChurchDate(value: string): string {
   return new Intl.DateTimeFormat('en-US', {timeZone: churchTimeZone, year: 'numeric', month: 'long', day: 'numeric'}).format(new Date(value));
 }
 
+export function formatChurchTime(value: string): string {
+  return new Intl.DateTimeFormat('en-US', {timeZone: churchTimeZone, hour: 'numeric', minute: '2-digit'}).format(new Date(value));
+}
+
+export function formatChurchTimeRange(startAt: string, endAt?: string | null): string {
+  if (!endAt) return formatChurchTime(startAt);
+  const end = formatChurchDate(startAt) === formatChurchDate(endAt)
+    ? formatChurchTime(endAt)
+    : `${formatChurchDate(endAt)} · ${formatChurchTime(endAt)}`;
+  return `${formatChurchTime(startAt)} – ${end}`;
+}
+
 export function groupEvents(events: Event[], now = new Date()): EventGroups {
   const annual = events.filter((event) => event.classification === 'annual');
-  const upcoming = events.filter((event) => event.classification === 'upcoming' && event.startAt && new Date(event.endAt || event.startAt).getTime() >= now.getTime());
-  return {upcoming, annual, featured: [...upcoming, ...annual].find((event) => event.featured && event.status !== 'cancelled') || null};
+  const upcoming = events
+    .filter((event) => event.classification === 'upcoming' && event.startAt && new Date(event.endAt || event.startAt).getTime() >= now.getTime())
+    .sort((a, b) => new Date(a.startAt!).getTime() - new Date(b.startAt!).getTime());
+  const featured = [...upcoming, ...annual].find((event) =>
+    event.featured && event.status !== 'cancelled' &&
+    (!event.startAt || new Date(event.endAt || event.startAt).getTime() >= now.getTime()),
+  ) || null;
+  return {upcoming, annual, featured};
 }
 
 export function currentAnnouncement(announcements: Announcement[], now = new Date()): Announcement | null {
