@@ -47,7 +47,7 @@ export type Ministry = {
 
 export type Event = {
   _id: string; title: string; slug?: { current?: string | null } | null;
-  description?: string | null; coverImage?: CmsImage; location?: string | null;
+  description?: string | null; whatToExpect?: string | null; coverImage?: CmsImage; gallery?: CmsImage[] | null; location?: string | null;
   classification: 'upcoming' | 'annual'; startAt?: string | null; endAt?: string | null;
   featured?: boolean | null; status?: 'scheduled' | 'rescheduled' | 'cancelled' | null;
   scheduleChangeMessage?: string | null;
